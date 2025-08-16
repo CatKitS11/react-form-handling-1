@@ -1,18 +1,24 @@
 import "./App.css";
+import { useState } from "react";
 
 function App() {
+  const [greeting, setGreeting] = useState("Greeting Message");
+  const [newMessage, setNewMessage] = useState("");
+  const addMessage = (e) => {
+    e.preventDefault();
+    setGreeting(newMessage);
+  }
   return (
-    <div className="App">
-      <div className="greeting-container">Greeting Message</div>
+    <form className="App" onSubmit={addMessage}>
+      <div className="greeting-container">{greeting}</div>
       <div className="input-container">
         <label htmlFor="greeting-message">New Greeting Message</label>
-        <input id="greeting-message" type="text" />
+        <input id="greeting-message" type="text" value={newMessage} onChange={(e) => setNewMessage(e.target.value)} />
       </div>
-
       <div className="buttons">
-        <button>Update text</button>
+        <button type="submit">Update text</button>
       </div>
-    </div>
+    </form>
   );
 }
 
